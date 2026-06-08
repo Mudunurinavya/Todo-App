@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo App Signup</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f5f6fa;
+}
+
+.signup-box{
+    width:380px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.signup-box h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#6c4efc;
+}
+
+.signup-box input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+}
+
+.signup-box button{
+    width:100%;
+    padding:12px;
+    background:#6c4efc;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.signup-box button:hover{
+    background:#5838f5;
+}
+
+#message{
+    text-align:center;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:15px;
+}
+
+.login-link a{
+    color:#6c4efc;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-box">
+
+    <h2>Todo App Signup</h2>
+
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter Name">
+
+    <input
+        type="email"
+        id="gmail"
+        placeholder="Enter Gmail">
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Create Password">
+
+    <input
+        type="tel"
+        id="phoneNumber"
+        placeholder="Enter Phone Number">
+
+    <button onclick="signup()">
+        Sign Up
+    </button>
+
+    <p id="message"></p>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </div>
+
+</div>
+
+<script>
+
+function signup(){
+
+    let name =
+    document.getElementById("name").value.trim();
+
+    let gmail =
+    document.getElementById("gmail").value.trim();
+
+    let password =
+    document.getElementById("password").value.trim();
+
+    let phoneNumber =
+    document.getElementById("phoneNumber").value.trim();
+
+    let message =
+    document.getElementById("message");
+
+    if(
+        name === "" ||
+        gmail === "" ||
+        password === "" ||
+        phoneNumber === ""
+    ){
+
+        message.style.color = "red";
+        message.innerText = "Please fill all fields";
+        return;
+    }
+
+    if(isNaN(phoneNumber)){
+
+        message.style.color = "red";
+        message.innerText = "Phone number must contain only digits";
+        return;
+    }
+
+    if(phoneNumber.length !== 10){
+
+        message.style.color = "red";
+        message.innerText = "Enter valid 10 digit phone number";
+        return;
+    }
+
+    localStorage.setItem("name", name);
+    localStorage.setItem("gmail", gmail);
+    localStorage.setItem("password", password);
+    localStorage.setItem("phoneNumber", phoneNumber);
+
+    message.style.color = "green";
+    message.innerText = "Signup Successful ✓";
+
+    setTimeout(function(){
+
+        window.location.href = "login.html";
+
+    }, 1500);
+}
+
+</script>
+
+</body>
+</html>
